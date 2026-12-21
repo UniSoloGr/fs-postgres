@@ -10,6 +10,23 @@ app.use(express.json())
 
 app.use('/api/blogs', blogsRouter)
 
+
+const errorHandler = (error, request, response, next) => {
+  console.log(error.message)
+
+  if (error.name === "SequelizeDatabaseError") {
+    return response.status(400).send({ error: 'malformatted id or invalid data type'})
+  }
+
+  if (error.name === "SequelizeValidationError") {
+    return response.status(400).send({ error: error.errors.map(e => e.message) })
+  }
+
+  next(error)
+}
+
+app.use(errorHandler)
+
 const start = async () => {
   await connectToDatabase()
   app.listen(PORT, () => {

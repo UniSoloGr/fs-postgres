@@ -1,0 +1,9 @@
+POST http://localhost:3001/api/blogs
+Content-Type: application/json
+
+{
+  "author": 1,
+  "url": "https://example.com/my-first-blog-post",
+  "title": "My First Blog Post",
+  "likes": "many"
+}
