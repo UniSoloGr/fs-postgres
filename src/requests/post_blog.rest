@@ -5,5 +5,5 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Imphb
 {
   "author": "Jane Doe",
   "url": "https://example.com/my-first-blog-post",
-  "title": "My First Blog Post"
+  "title": "Building Applications with React"
 }
