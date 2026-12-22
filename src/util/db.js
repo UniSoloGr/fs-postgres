@@ -3,7 +3,8 @@ const { DATABASE_URL } = require('./config')
 
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: 'postgres',
-  dialectOptions: {}
+  dialectOptions: {},
+  logging: false
 })
 
 const connectToDatabase = async () => {
