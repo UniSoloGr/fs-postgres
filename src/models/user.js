@@ -10,8 +10,7 @@ User.init({
   },
   user: {
     type: DataTypes.TEXT,
-    allowNull: false,
-    unique: true
+    allowNull: false
   },
   username: {
     type: DataTypes.TEXT,
