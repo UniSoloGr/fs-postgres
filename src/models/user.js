@@ -10,11 +10,21 @@ User.init({
   },
   user: {
     type: DataTypes.TEXT,
-    allowNull: false
+    allowNull: false,
+    unique: true
   },
   username: {
     type: DataTypes.TEXT,
-    allowNull: false
+    allowNull: false,
+    unique: {
+      args: true,
+      msg: 'username is already taken'
+    },
+    validate: {
+      isEmail: {
+        msg: 'username must be a valid email address'
+      } 
+    }
   },
   password: {
     type: DataTypes.TEXT

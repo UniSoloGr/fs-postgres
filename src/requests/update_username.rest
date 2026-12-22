@@ -1,6 +1,6 @@
-PUT http://localhost:3001/api/users/janedoe
+PUT http://localhost:3001/api/users/janedoe2
 Content-Type: application/json
 
 {
-  "username": "janedoe2"
+  "username": "janedoe3@hotmail.com"
 }
