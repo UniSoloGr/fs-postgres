@@ -34,7 +34,6 @@ router.get('/', async (req, res) => {
 
 router.post('/', tokenExtractor, async (req, res) => {
   const user = await User.findByPk(req.decodedToken.id)
-  console.log("ok")
   const blog = await Blog.create({...req.body, userId: user.id})
   res.json(blog)
 })
@@ -45,9 +44,14 @@ router.put('/:id', blogFinder, async (req, res) => {
   res.json(req.blog)
 })
 
-router.delete('/:id', blogFinder, async (req, res) => {
-  await req.blog.destroy()
-  res.status(204).end()
+router.delete('/:id', tokenExtractor, blogFinder, async (req, res) => {
+  const user = await User.findByPk(req.decodedToken.id)
+  if (req.blog.userId === user.id) {
+    await req.blog.destroy()
+    res.status(204).end()
+  } else {
+    return res.status(403).json({ error: 'user has no ownership over the blog' })
+  }
 })
 
 module.exports = router
