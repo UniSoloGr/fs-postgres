@@ -55,4 +55,4 @@ jobs:
         
       - name: Stop application
         if: always()
-        run: pkill -f "node index.js" || true
+        run: pkill -f "node src/index.js" || true
