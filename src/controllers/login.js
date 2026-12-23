@@ -12,7 +12,7 @@ router.post('/', async (request, response) => {
     }
   })
 
-  const passwordCorrect = body.password === user.password
+  const passwordCorrect = user && body.password === user.password
 
   if (!(user && passwordCorrect)) {
     return response.status(401).json({

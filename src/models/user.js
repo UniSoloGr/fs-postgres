@@ -8,7 +8,7 @@ User.init({
     primaryKey: true,
     autoIncrement: true
   },
-  user: {
+  name: {
     type: DataTypes.TEXT,
     allowNull: false
   },

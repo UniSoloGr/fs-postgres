@@ -2,7 +2,7 @@ const express = require('express')
 const app = express()
 
 const { PORT } = require('./util/config')
-const { connectToDatabase } = require('./util/db')
+const { connectToDatabase, dropDatabase } = require('./util/db')
 
 const loginRouter = require('./controllers/login')
 const blogsRouter = require('./controllers/blogs')
@@ -16,6 +16,14 @@ app.use('/api/blogs', blogsRouter)
 app.use('/api/users', usersRouter)
 app.use('/api/authors', authorsRouter)
 
+app.get('/', async (req, res) => {
+  res.status(200).end()
+})
+
+app.post('/api/reset', async (req, res) => {
+  await dropDatabase()
+  res.status(200).end()
+})
 
 const errorHandler = (error, request, response, next) => {
   console.log(error.message)

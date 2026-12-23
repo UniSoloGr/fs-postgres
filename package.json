@@ -4,10 +4,11 @@
   "description": "",
   "main": "cli.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "test": "TESTING=true node --test --test-concurrency=1 tests/api_ch3.test.js",
+    "start:test": "TESTING=true node src/index.js"
   },
   "repository": {
     "type": "git",
@@ -16,6 +17,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "axios": "^1.23.0",
     "nodemon": "^3.1.14"
   },
   "dependencies": {
