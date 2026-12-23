@@ -51,7 +51,10 @@ router.get('/', async (req, res) => {
       model: User,
       attributes: ['user']
     },
-    where
+    where,
+    order: [
+      ['likes', 'DESC']
+    ]
   })
   res.json(blogs)
 })
