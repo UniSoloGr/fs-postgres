@@ -26,9 +26,8 @@ jobs:
           - 5432:5432
 
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
+      - name: Checkout repository
+        run: git clone --depth 1 --branch ${{ github.ref_name }} https://github.com/${{ github.repository }}.git .
       
       - name: Setup Node.js
         uses: actions/setup-node@v4
