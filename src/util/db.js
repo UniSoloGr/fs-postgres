@@ -1,4 +1,6 @@
 const Sequelize = require('sequelize')
+const { Umzug, SequelizeStorage } = require('umzug')
+
 const { DATABASE_URL } = require('./config')
 
 const dbUrl = process.env.TESTING === 'true'
@@ -14,12 +16,36 @@ const sequelize = new Sequelize(dbUrl, {
 const connectToDatabase = async () => {
   try {
     await sequelize.authenticate()
+    await runMigrations()
     console.log('connected to the database')
   } catch (error) {
     console.log('failed to connect to the database')
     return process.exit(1)
   }
-  return null
+}
+
+const migrationConf = {
+  migrations: {
+    glob: 'src/migrations/*.js'
+  },
+  storage: new SequelizeStorage({ sequelize, tableName: 'migrations' }),
+  context: sequelize.getQueryInterface(),
+  logger: console,
+}
+
+const runMigrations = async () => {
+  const migrator = new Umzug(migrationConf)
+  const migrations = await migrator.up()
+  console.log('Migrations up to date', {
+    files: migrations.map((mig) => mig.name),
+  })
+}
+
+
+const rollbackMigrations = async () => {
+  await sequelize.authenticate()
+  const migrator = new Umzug(migrationConf)
+  await migrator.down()
 }
 
 const dropDatabase = async () => {
@@ -31,4 +57,4 @@ const dropDatabase = async () => {
   }
 }
 
-module.exports = { connectToDatabase, dropDatabase, sequelize }
+module.exports = { connectToDatabase, dropDatabase, sequelize, rollbackMigrations }
